@@ -3,6 +3,19 @@
 This repository contains data, analytic code, and findings that support portions of the article, "[TKTKTKTK](https://www.google.com/)," published Month Date, Year. 
 I did not publish the article yet. 
 
+## Summary of Findings
+
+Citywide, there are about 6.3 duct violations per 100 restaurants over the last 10 years (since November 18, 2016).
+Zip codes with more restaurants have more duct violations. 
+
+A linear regression gives a slope of 0.059 (about 6 extra violations per 100 restaurants), an R² of 0.79 and a p-value of 7.4e-56. 
+About 79% of the differences in violation counts between zip codes are explained by how many restaurants they have.
+Raw counts and rates point to different places. 
+The zip codes with the most violations (10003, 10013, 11354, 11372, 11211) have a lot of restaurants. 
+Among zip codes with at least 20 restaurants, the highest rates per 100 restaurants are mostly in the Bronx and Queens (for example 11429, 11419, 10466, 10472), and the lowest are in Staten Island and parts of Manhattan (for example 10306, 10005, 10026).
+In the earlier air pollution analysis, most sensors in zip codes with many duct violations had higher PM2.5 means and medians. This does not show that restaurants cause air pollution, because traffic and construction are other factors.
+
+
 ## Data
 
 This analysis uses two datasets. They come from the following sources:
@@ -23,15 +36,24 @@ The sensor files contain:
 * `sensor_index` — PurpleAir sensor ID
 * `zone` — "restaurant" (ZIP codes with the most duct violations) or "no restaurant" (ZIP codes with the fewest)
 
-## Methodology
+* Methodology
+* 
+Analysis 1: restaurants and duct violations 'notebooks/analysis_2.ipynb'
 
-The notebook `notebooks/restaurants_duct.ipynb` does this analysis:
+Loaded the DOHMH restaurant inspection results and converted inspection dates. Removed rows with placeholder dates before 1900 (df_clean).
+Filtered to violation code 10D and counted violations per year and per zip code.
+Kept the last 10 years (inspections on or after 2016-11-18) as recent.
+Counted unique restaurants (CAMIS) per zip code from df_clean.
+Loaded NYC zip code boundaries (MODZCTA, the Modified ZIP Code Tabulation Area used by the NYC health department) and merged the restaurant and violation counts onto them. Mapped both side by side.
+Listed the restaurants with the most duct violations in the last 10 years.
+Ran a linear regression of violations on restaurants per zip code with NumPy (np.polyfit) and SciPy (stats.linregress) for the p-value.
+Calculated violations per 100 restaurants for each zip code, keeping only zip codes with at least 20 restaurants because small zip codes give extreme ratios.
 
-Part 1: Duct violations by ZIP code
+Analysis 2: air pollution sensors (notebooks/requests_purple_air.ipynb)
+Chose ten PurpleAir community sensors: five in zip codes with the highest concentration of duct violations and five in zip codes with the lowest.
+Downloaded PM2.5 readings from June 1 to September 30, 2026 through the PurpleAir API.
+Compared means and medians across the two groups. Two sensors were excluded: sensor 285560 (a mean of 196.78, which signals a malfunction) and sensor 319136 (1,207 readings instead of about 2,900, so incomplete).
 
-* Filters the inspection data to duct violations and ranks ZIP codes. The 5 ZIP codes with the highest and the 5 with the lowest concentration of duct violations were selected.
-
-The notebook `notebooks/requests_purple_air.ipynb` performs the following analysis:
 
 Part 2: Downloading sensor data
 
