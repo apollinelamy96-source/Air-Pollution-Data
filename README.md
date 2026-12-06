@@ -1,4 +1,4 @@
-# Analysis of air pollution near restaurants with duct violations in New York City — 06/2026 to 09/2026
+# Analysis of restaurants with duct violations in New York City — 
 
 This repository contains data, analytic code, and findings that support portions of the article, "[TKTKTKTK](https://www.google.com/)," published Month Date, Year. 
 I did not publish the article yet. 
